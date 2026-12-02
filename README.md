@@ -1,8 +1,17 @@
 # Cachly Swift SDK
 
-Official Swift SDK for [cachly.dev](https://cachly.dev) – Managed Valkey/Redis cache.
+> **cachly today:** cachly is a shared team memory for AI coding tools, connected over MCP. "Explain it once. Every AI knows it." It works with Claude Code, Cursor, GitHub Copilot, Windsurf, Cline, Zed, Codex CLI, Gemini CLI, Google Antigravity, Grok Build and JetBrains IDEs, and there is an Obsidian plugin. Set it up with:
+>
+> ```bash
+> npx @cachly-dev/mcp-server@latest autopilot
+> ```
+>
+> More at [cachly.dev](https://cachly.dev/?utm_source=github&utm_medium=repo&utm_campaign=cachly-swift).
+>
+> **This repository:** a community-maintained Swift client. It talks to a cachly cache instance (get, set, delete, counters, batch calls, semantic cache for LLM answers) with async/await. The shared team memory itself is set up through the command above, not through this client.
+> By default, no generative AI model reads or rewrites your lessons. A small ranking model in the EU only scores them.
 
-**GDPR-compliant · German servers · Live in 30 seconds**  
+**EU hosting**  
 **iOS 17+ · macOS 14+ · Server-side Swift (Vapor) · async/await native**
 
 ## Installation
@@ -43,7 +52,7 @@ try await cache.del("user:42")
 
 ## Semantic AI Cache (Speed / Business tiers)
 
-Cache LLM responses by *meaning*, not just exact key. Cut OpenAI costs by 60%.
+Cache LLM responses by *meaning*, not just exact key.
 
 ```swift
 import Cachly
@@ -181,13 +190,13 @@ swift test     # All tests green (requires Xcode 16+ for @Test macro discovery)
 
 ## AI Dev Brain — Persistent Memory for Your Coding Assistant
 
-cachly ships a **30-tool MCP server** that gives Claude Code, Cursor, GitHub Copilot, and Windsurf a persistent memory across sessions — so they never forget your architecture, lessons learned, or last session context.
+cachly connects AI coding tools such as Claude Code, Cursor, GitHub Copilot and Windsurf to one shared team memory over MCP — so they never forget your architecture, lessons learned, or last session context.
 
 ```bash
-npx @cachly-dev/init
+npx @cachly-dev/mcp-server@latest autopilot
 ```
 
-`session_start(instance_id, focus)` returns a full briefing in one call: last session summary, relevant lessons, open failures, brain health. 60 % fewer file reads, instant context, zero re-discovery.
+`session_start(instance_id, focus)` returns a full briefing in one call: last session summary, relevant lessons, open failures, brain health.
 
 → Full docs: [cachly.dev/docs/ai-memory](https://cachly.dev/docs/ai-memory)
 
